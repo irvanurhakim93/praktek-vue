@@ -31,6 +31,11 @@ const router = createRouter({
       path: '/haloapi',
       name: 'halo api',
       component: () => import('../views/HaloApi.vue')
+    },
+    {
+      path: '/beranda',
+      name: 'beranda',
+      component: () => import('../views/Beranda.vue')
     }
   ],
 })

@@ -1,6 +1,27 @@
 <script setup>
-import { RouterLink, RouterView } from 'vue-router'
+import { ref, onMounted } from 'vue';
+import {useRouter, RouterLink, RouterView } from 'vue-router'
 import HelloWorld from './components/HelloWorld.vue'
+
+const router = useRouter();
+const isLoggedIn = ref(false);
+
+const logout = () => {
+  localStorage.removeItem('token');
+  localStorage.removeItem('user');
+  isLoggedIn.value = false;
+
+  // Redirect ke halaman login atau home
+  router.push('/login');
+};
+
+onMounted(() => {
+  // Cek token di localStorage
+  const token = localStorage.getItem('token');
+  isLoggedIn.value = !!token;
+});
+
+
 </script>
 
 <template>
@@ -14,7 +35,12 @@ import HelloWorld from './components/HelloWorld.vue'
         <RouterLink to="/">Home</RouterLink>
         <RouterLink to="/about">About</RouterLink>
         <RouterLink to="/halo">Halo</RouterLink>
+        <template v-if="!isLoggedIn">
         <RouterLink to="/login">Login</RouterLink>
+      </template>
+      <template v-else>
+        <a href="#" @click.prevent="logout">Logout</a>
+      </template>
       </nav>
     </div>
   </header>
