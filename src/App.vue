@@ -2,17 +2,31 @@
 import { ref, onMounted } from 'vue';
 import {useRouter, RouterLink, RouterView } from 'vue-router'
 import HelloWorld from './components/HelloWorld.vue'
+import Swal from 'sweetalert2';
+import axios from "axios";
 
 const router = useRouter();
 const isLoggedIn = ref(false);
 
 const logout = () => {
-  localStorage.removeItem('token');
-  localStorage.removeItem('user');
-  isLoggedIn.value = false;
-
-  // Redirect ke halaman login atau home
-  router.push('/login');
+  Swal.fire({
+        text: 'Apakah anda yakin ingin keluar ?',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Ya, Keluar',
+        cancelButtonText: 'Batal',
+        reverseButtons: true
+      }).then((result) => {
+        if (result.isConfirmed) {
+          // Proses logout jika user menekan tombol "Yes, logout"
+          localStorage.removeItem("token");
+          localStorage.removeItem("user");
+          const response = axios.post(`http://127.0.0.1:8004/logout`, {
+          });
+          // this.$router.replace('/login'); // Ganti dengan route yang sesuai untuk login
+          window.location.replace('/login');
+        }
+      });
 };
 
 onMounted(() => {
